@@ -1,0 +1,24 @@
+<div class="row">
+  <div class="col-12 col-md-6 mx-auto">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h3 class="mb-3">Login</h3>
+        <form ng-submit="login()">
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" ng-model="form.email" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control" ng-model="form.password" required />
+          </div>
+          <div class="text-danger mb-2" ng-if="error">{{error}}</div>
+          <button class="btn btn-primary" type="submit" ng-disabled="loading">
+            <span ng-if="!loading">Login</span>
+            <span ng-if="loading" class="spinner"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

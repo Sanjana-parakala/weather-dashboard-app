@@ -1,0 +1,38 @@
+/* Simple, clean, responsive enhancements */
+:root {
+  --brand: #0d6efd;
+  --bg: #0b1220;
+  --card-bg: #0f172a;
+  --muted: #cbd5e1;
+}
+
+body {
+  background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+  color: #e2e8f0;
+}
+
+.navbar-dark.bg-dark { background-color: rgba(15, 23, 42, 0.9) !important; backdrop-filter: blur(6px); }
+
+.hero {
+  background: radial-gradient(1200px 400px at 10% -10%, rgba(13, 110, 253, 0.25), transparent),
+              radial-gradient(900px 400px at 90% -10%, rgba(56, 189, 248, 0.15), transparent);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.card { background-color: var(--card-bg); border: 1px solid rgba(148, 163, 184, 0.12); color: #e2e8f0; }
+.card .card-title { color: #fff; }
+/* Ensure stats (temp, humidity, pressure, wind) are readable on dark cards */
+.card .h5,
+.card p,
+.card div { color: #e2e8f0; }
+.text-muted { color: var(--muted) !important; }
+
+.chart-card { min-height: 280px; }
+.chart-card canvas { height: 220px !important; }
+
+.input-group .form-control { background-color: #0b1220; color: #e2e8f0; border-color: #233044; }
+.input-group .form-control::placeholder { color: #64748b; }
+.input-group .btn { border-color: #233044; }
+
+a, .btn-link { color: #8ab4ff; }

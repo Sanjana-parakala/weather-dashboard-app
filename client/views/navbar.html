@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container-fluid">
+  <a class="navbar-brand" href="/" ng-click="goDashboard($event)">Weather Dashboard</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+  <ul class="navbar-nav ms-auto mb-2 mb-lg-0" ng-controller="NavbarController">
+  <li class="nav-item" ng-if="!isAuthenticated()"><a class="nav-link" href="/login">Login</a></li>
+  <li class="nav-item" ng-if="!isAuthenticated()"><a class="nav-link" href="/register">Register</a></li>
+
+        <li class="nav-item dropdown" ng-if="isAuthenticated()">
+          <a class="nav-link dropdown-toggle" href="#" id="recentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Recent Searches
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="recentDropdown">
+            <li class="dropdown-item text-muted" ng-if="!recent.length">No recent items</li>
+            <li ng-repeat="r in recent" class="dropdown-item d-flex justify-content-between align-items-center">
+              <a href="/" class="text-decoration-none flex-grow-1 me-2" ng-click="selectCity(r.city, $event)">
+                {{r.city}} <small class="text-muted">{{r.date | date:'short'}}</small>
+              </a>
+              <button class="btn btn-sm btn-outline-danger" ng-click="deleteSearch(r)">x</button>
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown" ng-if="isAuthenticated()">
+          <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            {{(currentUser() && currentUser().username) || 'User'}}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="/" ng-click="goDashboard($event)">Dashboard</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="/login" ng-click="logout()">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

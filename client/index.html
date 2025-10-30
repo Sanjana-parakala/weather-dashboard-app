@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="weatherApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Weather Dashboard</title>
+  <base href="/" />
+  <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/styles/style.css" />
+  <style>
+    body { padding-top: 70px; }
+    .spinner { width: 1.5rem; height: 1.5rem; border: 0.25rem solid #e9ecef; border-top-color: #0d6efd; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .chart-container { position: relative; min-height: 240px; }
+  </style>
+</head>
+<body>
+  <div ng-include="'views/navbar.html'"></div>
+  <div class="container">
+    <div ng-view></div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="/node_modules/angular/angular.js"></script>
+  <script src="/node_modules/angular-route/angular-route.js"></script>
+  <script src="/node_modules/chart.js/dist/chart.umd.js"></script>
+  <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- App -->
+  <script src="/app.js"></script>
+  <script src="/services/authService.js"></script>
+  <script src="/services/weatherService.js"></script>
+  <script src="/controllers/authController.js"></script>
+  <script src="/controllers/navbarController.js"></script>
+  <script src="/controllers/weatherController.js"></script>
+</body>
+</html>

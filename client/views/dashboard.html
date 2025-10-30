@@ -1,0 +1,66 @@
+<div class="row mb-4">
+  <div class="col-12 col-lg-10 mx-auto">
+    <div class="hero shadow-sm">
+      <div class="d-flex flex-column flex-md-row align-items-stretch gap-2">
+        <input type="text" class="form-control form-control-lg" placeholder="Search any city (e.g., London, Tokyo)" ng-model="city" ng-keypress="$event.which === 13 && search()" />
+        <button class="btn btn-primary btn-lg" ng-click="search()" ng-disabled="loading">
+          <span ng-if="!loading">Search</span>
+          <span ng-if="loading" class="spinner"></span>
+        </button>
+      </div>
+      <div class="text-danger mt-2" ng-if="error">{{error}}</div>
+    </div>
+  </div>
+  
+</div>
+
+<div class="row g-3" ng-if="data">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <div class="me-3">
+          <h4 class="card-title mb-1">{{data.city}}</h4>
+          <div class="small text-muted" ng-if="data.coords">Lat: {{data.coords.lat}}, Lon: {{data.coords.lon}}</div>
+        </div>
+        <div class="d-flex gap-4 text-end">
+          <div>
+            <div class="text-muted small">Temp</div>
+            <div class="h5 mb-0">{{data.current.temp}}°C</div>
+          </div>
+          <div>
+            <div class="text-muted small">Humidity</div>
+            <div class="h5 mb-0">{{data.current.humidity || '—'}}<span ng-if="data.current.humidity">%</span></div>
+          </div>
+          <div>
+            <div class="text-muted small">Pressure</div>
+            <div class="h5 mb-0">{{data.current.pressure || '—'}} <span ng-if="data.current.pressure">hPa</span></div>
+          </div>
+          <div>
+            <div class="text-muted small">Wind</div>
+            <div class="h5 mb-0">{{data.current.wind_speed}} m/s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts grid: show card only if that series has at least one non-null value -->
+  <div class="col-12 col-lg-6" ng-if="hasSeries('temp')">
+    <div class="card shadow-sm chart-card"><div class="card-body"><h6 class="card-title">Average Temperature (°C)</h6><canvas id="avgTempChart"></canvas></div></div>
+  </div>
+  <div class="col-12 col-lg-6" ng-if="hasSeries('minmax')">
+    <div class="card shadow-sm chart-card"><div class="card-body"><h6 class="card-title">Min/Max Temperature (°C)</h6><canvas id="minMaxTempChart"></canvas></div></div>
+  </div>
+  <div class="col-12 col-lg-6" ng-if="hasSeries('precipitation')">
+    <div class="card shadow-sm chart-card"><div class="card-body"><h6 class="card-title">Precipitation (mm)</h6><canvas id="precipChart"></canvas></div></div>
+  </div>
+  <div class="col-12 col-lg-6" ng-if="hasSeries('humidity')">
+    <div class="card shadow-sm chart-card"><div class="card-body"><h6 class="card-title">Humidity Mean (%)</h6><canvas id="humidityChart"></canvas></div></div>
+  </div>
+  <div class="col-12 col-lg-6" ng-if="hasSeries('pressure')">
+    <div class="card shadow-sm chart-card"><div class="card-body"><h6 class="card-title">Pressure Mean (hPa)</h6><canvas id="pressureChart"></canvas></div></div>
+  </div>
+  <div class="col-12 col-lg-6" ng-if="hasSeries('wind')">
+    <div class="card shadow-sm chart-card"><div class="card-body"><h6 class="card-title">Wind Speed Max (m/s)</h6><canvas id="windChart"></canvas></div></div>
+  </div>
+</div>
